@@ -207,6 +207,19 @@ test('输入达到 13 位也不自动提交，按回车后才识别', async () =
   expect(wrapper.text()).toContain('200')
 })
 
+test('HTTP 非安全上下文不支持 crypto.randomUUID 时仍可加载扫码工作台', async () => {
+  const originalCrypto = globalThis.crypto
+  Object.defineProperty(globalThis, 'crypto', { configurable: true, value: {} })
+
+  try {
+    const wrapper = await mountWorkspace()
+    expect(wrapper.text()).toContain('扫码录入')
+    wrapper.unmount()
+  } finally {
+    Object.defineProperty(globalThis, 'crypto', { configurable: true, value: originalCrypto })
+  }
+})
+
 test('不足 13 位的有效编码可点击确认识别', async () => {
   apiMocks.scanCode.mockResolvedValue(successOperation())
   const wrapper = await mountWorkspace()
