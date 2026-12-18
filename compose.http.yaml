@@ -49,6 +49,7 @@ services:
         condition: service_healthy
     networks:
       - scanner_internal
+      - scanner_egress
     security_opt:
       - no-new-privileges:true
     read_only: true
@@ -85,6 +86,7 @@ services:
 networks:
   scanner_internal:
     internal: true
+  scanner_egress:
   scanner_public:
 
 volumes:
